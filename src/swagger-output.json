@@ -1,0 +1,349 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "CarteKado Service API",
+    "description": "Automatically generated Swagger docs",
+    "version": "1.0.0"
+  },
+  "host": "api.cartekado.fr/api/v1",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Users",
+      "description": "User management and profile operations"
+    },
+    {
+      "name": "Cartes",
+      "description": "Carte management and inventory operations"
+    },
+    {
+      "name": "Cartes Modele",
+      "description": "Cartes Modele management and Cartes Modele operations"
+    },
+    {
+      "name": "Client",
+      "description": "Client management and Client operations"
+    },
+    {
+      "name": "Email",
+      "description": "Email management and Log or notification operations"
+    },
+    {
+      "name": "Entreprises",
+      "description": "Entreprises management and Entreprises operations"
+    },
+    {
+      "name": "Invites",
+      "description": "Invites management and invite operations"
+    },
+    {
+      "name": "Ligne Produits",
+      "description": "Carte management and send Kado operations"
+    },
+    {
+      "name": "Produits",
+      "description": "Product catalog and inventory management"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "paths": {},
+  "definitions": {
+    "Client": {
+      "type": "object",
+      "properties": {
+        "id_entreprise": {
+          "type": "string",
+          "example": "1"
+        },
+        "email": {
+          "type": "string",
+          "example": "test@email.fr"
+        },
+        "nom": {
+          "type": "string",
+          "example": "client_1"
+        },
+        "telephone": {
+          "type": "string",
+          "example": "96 96 96 96 96"
+        },
+        "Appartement": {
+          "type": "string",
+          "example": " "
+        },
+        "code_postal": {
+          "type": "string",
+          "example": "96258"
+        },
+        "ville": {
+          "type": "string",
+          "example": "tunis"
+        },
+        "pays": {
+          "type": "string",
+          "example": "tunisie"
+        },
+        "adresse": {
+          "type": "string",
+          "example": "raoued nour-jafer"
+        }
+      }
+    },
+    "ProduitBody": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "quantite": {
+          "type": "number",
+          "example": 3
+        }
+      }
+    },
+    "InviteBody": {
+      "type": "object",
+      "properties": {
+        "sobriquet": {
+          "type": "string",
+          "example": "ton petit coeur"
+        },
+        "email": {
+          "type": "string",
+          "example": "my_custom@email.com"
+        }
+      }
+    },
+    "Carte": {
+      "type": "object",
+      "properties": {
+        "couleur": {
+          "type": "string",
+          "example": "#FF0F0F0"
+        },
+        "montant_initial": {
+          "type": "number",
+          "example": 50
+        },
+        "message": {
+          "type": "string",
+          "example": "something to send ha message"
+        },
+        "produits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProduitsBody"
+          }
+        },
+        "expire": {
+          "type": "number",
+          "example": 15
+        },
+        "invite": {
+          "$ref": "#/definitions/InviteBody"
+        },
+        "client": {
+          "$ref": "#/definitions/InviteBody"
+        }
+      }
+    },
+    "CarteModel": {
+      "type": "object",
+      "properties": {
+        "nom": {
+          "type": "string",
+          "example": "carte model 1"
+        },
+        "description": {},
+        "fond_couleur": {
+          "type": "string",
+          "example": "#FFFFFF"
+        },
+        "illustration": {},
+        "police": {},
+        "actif": {
+          "type": "number",
+          "example": 0
+        }
+      }
+    },
+    "Personnalisation": {
+      "type": "object",
+      "properties": {
+        "id_carte": {
+          "type": "number",
+          "example": 1
+        },
+        "id_modele": {
+          "type": "number",
+          "example": 1
+        },
+        "couleur_fond": {
+          "type": "string",
+          "example": "#F54927"
+        },
+        "illustration": {
+          "type": "string",
+          "example": "/path/to/image.png"
+        },
+        "message_perso": {
+          "type": "string",
+          "example": "my custom perso message"
+        },
+        "police": {
+          "type": "string",
+          "example": "police"
+        },
+        "autres_options_json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "Email": {
+      "type": "object",
+      "properties": {
+        "id_carte": {
+          "type": "number",
+          "example": 1
+        },
+        "dest_type": {
+          "type": "string",
+          "example": "client/invite"
+        },
+        "dest_email": {
+          "type": "string",
+          "example": "some.test@email.com"
+        },
+        "template_code": {
+          "type": "string",
+          "example": "my custom template"
+        },
+        "date_envoi": {
+          "type": "string",
+          "example": "9/20/2025, 9:10:47 AM"
+        },
+        "statut": {
+          "type": "string",
+          "example": "envoye/echec"
+        }
+      }
+    },
+    "Entreprise": {
+      "type": "object",
+      "properties": {
+        "raison_sociale": {
+          "type": "string",
+          "example": " raison social"
+        },
+        "siren": {
+          "type": "string",
+          "example": "my best siren"
+        },
+        "adresse_facturation": {
+          "type": "string",
+          "example": "22 paris, something"
+        },
+        "tva_intracom": {
+          "type": "string",
+          "example": "tva_intracom"
+        },
+        "email_facturation": {
+          "type": "string",
+          "example": "some.facturation@email.com"
+        }
+      }
+    },
+    "Invite": {
+      "type": "object",
+      "properties": {
+        "nom": {
+          "type": "string",
+          "example": "invite 1"
+        },
+        "email": {
+          "type": "string",
+          "example": "invite@email.com"
+        }
+      }
+    },
+    "Ligne": {
+      "type": "object",
+      "properties": {
+        "id_carte": {
+          "type": "number",
+          "example": 1
+        },
+        "id_produit": {
+          "type": "number",
+          "example": 2
+        },
+        "quantite": {
+          "type": "number",
+          "example": 10
+        }
+      }
+    },
+    "Produit": {
+      "type": "object",
+      "properties": {
+        "id_entreprise": {
+          "type": "number",
+          "example": 2
+        },
+        "nom": {
+          "type": "number",
+          "example": 1
+        },
+        "prix_ttc": {
+          "type": "number",
+          "example": 2000
+        },
+        "actif": {
+          "type": "number",
+          "example": 0
+        }
+      }
+    },
+    "Reglage": {
+      "type": "object",
+      "properties": {
+        "id_entreprise": {
+          "type": "number",
+          "example": 1
+        },
+        "nom_boutique": {
+          "type": "string",
+          "example": "shop name"
+        },
+        "couleur": {
+          "type": "string",
+          "example": "#F54927"
+        },
+        "logo": {
+          "type": "string",
+          "example": " /the/path/to/logo.png"
+        },
+        "liste_montants": {
+          "type": "string",
+          "example": " 15,25,50,100"
+        }
+      }
+    },
+    "IProduit": {
+      "type": "object",
+      "properties": {
+        "id_produit": {
+          "type": "number",
+          "example": 1
+        },
+        "produit": {
+          "$ref": "#/definitions/Produit"
+        }
+      }
+    }
+  }
+}

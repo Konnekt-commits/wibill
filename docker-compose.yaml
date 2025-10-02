@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+      MYSQL_DATABASE: '${MYSQL_DATABASE}'
+      MYSQL_USER: '${MYSQL_USERNAME}'
+      MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
+    ports:
+      - "3306:3306" # Maps port 3306 on the host to port 3306 in the container
+    env_file:
+      - .env
+    volumes:
+      - mysql_data:/var/lib/mysql # Persists data to a named volume
+      - ./initdb:/docker-entrypoint-initdb.d # Init script data to a named volume
+    healthcheck: # Defines a health check to ensure MySQL is ready
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pyour_root_password" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Dev tools
+  adminer:
+    image: adminer
+    environment:
+      APP_ENV: dev
+      ADMINER_DESIGN: pepa-linha
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - 8888:8080
+
+volumes:
+  mysql_data:
+  cache:
+    driver: local
+
